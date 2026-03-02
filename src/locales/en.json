@@ -1,0 +1,106 @@
+{
+  "common": {
+    "dashboard": "Dashboard",
+    "subscriptions": "Subscriptions",
+    "aiImport": "AI Import",
+    "dealsAI": "Deals & AI",
+    "analytics": "Analytics",
+    "profile": "Profile",
+    "user": "User",
+    "freePlan": "Free Plan",
+    "signOut": "Sign Out"
+  },
+  "auth": {
+    "loginTitle": "Welcome Back",
+    "registerTitle": "Create Account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "loginButton": "Login",
+    "registerButton": "Register",
+    "noAccount": "No account? Register",
+    "hasAccount": "Have an account? Login",
+    "loginSuccess": "Login Successful",
+    "registerSuccess": "Registration Successful",
+    "logoutSuccess": "Logged out successfully",
+    "error": "An error occurred",
+    "invalidCredentials": "Invalid credentials",
+    "userExists": "User already exists"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "newSubscription": "New Subscription",
+    "totalMonthlyCost": "Total Monthly Cost",
+    "activeSubscriptions": "Active Subscriptions",
+    "upcomingRenewals": "Upcoming Renewals",
+    "viewAll": "View all",
+    "renewOn": "Renew on {{date}}",
+    "active": "Active",
+    "noRenewals": "No upcoming renewals"
+  },
+  "subscriptions": {
+    "title": "My Subscriptions",
+    "addNew": "Add New",
+    "searchPlaceholder": "Search subscriptions...",
+    "inCategory": "in {{category}}",
+    "nextBilling": "Next billing: {{date}}",
+    "newSubscription": "New Subscription",
+    "editSubscription": "Edit Subscription",
+    "serviceName": "Service Name",
+    "serviceNamePlaceholder": "e.g. Netflix",
+    "price": "Price",
+    "billingCycle": "Billing Cycle",
+    "startDate": "Start Date",
+    "category": "Category",
+    "autoRenew": "Auto Renew",
+    "save": "Save Subscription",
+    "cycles": {
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly"
+    },
+    "categories": {
+      "Entertainment": "Entertainment",
+      "Music": "Music",
+      "Shopping": "Shopping",
+      "Productivity": "Productivity",
+      "Utilities": "Utilities",
+      "Social": "Social",
+      "Education": "Education",
+      "Other": "Other"
+    }
+  },
+  "recommendations": {
+    "title": "AI Recommendations",
+    "subtitle": "Based on your subscriptions, here are some ways to save money.",
+    "switchToAnnual": "Switch to Annual Plan",
+    "saveAmount": "Save {{amount}}",
+    "switchDesc": "You've been subscribed to {{service}} for 12 months. Switching to an annual plan could save you 15%.",
+    "viewOffer": "View Offer",
+    "studentDiscount": "Student Discount Available",
+    "discountOff": "{{percent}} Off",
+    "studentDesc": "If you have a .edu email, you can get {{service}} Premium for Students at $4.99/mo.",
+    "learnMore": "Learn More"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "noData": "No Data Yet",
+    "noDataDesc": "Charts and graphs will appear here once you add more subscriptions."
+  },
+  "profile": {
+    "editProfile": "Edit Profile",
+    "preferences": "Preferences"
+  },
+  "aiImport": {
+    "title": "AI Smart Import",
+    "subtitle": "Upload a screenshot of your subscriptions, and our AI will do the rest.",
+    "dropZone": "Drop your screenshot here",
+    "orClick": "or click to browse",
+    "supportInfo": "Supports PNG, JPG up to 5MB",
+    "howItWorks": "How it works",
+    "step1": "Take a screenshot of your subscription list (e.g., from Apple ID or Google Play).",
+    "step2": "Upload the image above.",
+    "step3": "AI will extract service names, prices, and renewal dates.",
+    "step4": "Confirm the details and add to your dashboard."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "common": {
+    "dashboard": "仪表盘",
+    "subscriptions": "订阅管理",
+    "aiImport": "AI 智能导入",
+    "dealsAI": "智能推荐",
+    "analytics": "数据分析",
+    "profile": "个人中心",
+    "user": "用户",
+    "freePlan": "免费版",
+    "signOut": "退出登录"
+  },
+  "auth": {
+    "loginTitle": "欢迎回来",
+    "registerTitle": "创建账号",
+    "email": "邮箱",
+    "password": "密码",
+    "name": "昵称",
+    "loginButton": "登录",
+    "registerButton": "注册",
+    "noAccount": "还没有账号？去注册",
+    "hasAccount": "已有账号？去登录",
+    "loginSuccess": "登录成功",
+    "registerSuccess": "注册成功",
+    "logoutSuccess": "已退出登录",
+    "error": "发生错误，请重试",
+    "invalidCredentials": "邮箱或密码错误",
+    "userExists": "用户已存在"
+  },
+  "dashboard": {
+    "title": "仪表盘",
+    "newSubscription": "新建订阅",
+    "totalMonthlyCost": "每月总支出",
+    "activeSubscriptions": "活跃订阅数",
+    "upcomingRenewals": "即将续费",
+    "viewAll": "查看全部",
+    "renewOn": "续费日期：{{date}}",
+    "active": "活跃",
+    "noRenewals": "近期无续费项"
+  },
+  "subscriptions": {
+    "title": "我的订阅",
+    "addNew": "添加订阅",
+    "searchPlaceholder": "搜索订阅...",
+    "inCategory": "属于 {{category}}",
+    "nextBilling": "下次扣费：{{date}}",
+    "newSubscription": "新建订阅",
+    "editSubscription": "编辑订阅",
+    "serviceName": "服务名称",
+    "serviceNamePlaceholder": "例如：哔哩哔哩大会员",
+    "price": "价格",
+    "billingCycle": "计费周期",
+    "startDate": "开始日期",
+    "category": "分类",
+    "autoRenew": "自动续费",
+    "save": "保存订阅",
+    "cycles": {
+      "monthly": "按月",
+      "quarterly": "按季",
+      "yearly": "按年"
+    },
+    "categories": {
+      "Entertainment": "娱乐",
+      "Music": "音乐",
+      "Shopping": "购物",
+      "Productivity": "生产力",
+      "Utilities": "工具",
+      "Social": "社交",
+      "Education": "教育",
+      "Other": "其他"
+    }
+  },
+  "recommendations": {
+    "title": "AI 智能推荐",
+    "subtitle": "基于您的订阅习惯，为您推荐省钱妙招。",
+    "switchToAnnual": "切换为年付",
+    "saveAmount": "立省 {{amount}}",
+    "switchDesc": "您已订阅 {{service}} 超过 12 个月。切换为年付可节省 15%。",
+    "viewOffer": "查看优惠",
+    "studentDiscount": "学生优惠可用",
+    "discountOff": "{{percent}} 折",
+    "studentDesc": "如果您拥有 .edu 邮箱，可以以每月 $4.99 的价格获得 {{service}} 学生版。",
+    "learnMore": "了解更多"
+  },
+  "analytics": {
+    "title": "数据分析",
+    "noData": "暂无数据",
+    "noDataDesc": "添加更多订阅后，图表将在此处显示。"
+  },
+  "profile": {
+    "editProfile": "编辑资料",
+    "preferences": "偏好设置"
+  },
+  "aiImport": {
+    "title": "AI 智能导入",
+    "subtitle": "上传订阅截图，AI 自动为您识别。",
+    "dropZone": "将截图拖放到此处",
+    "orClick": "或点击上传",
+    "supportInfo": "支持 PNG, JPG 格式，最大 5MB",
+    "howItWorks": "使用说明",
+    "step1": "截取您的订阅列表（如 Apple ID 或 Google Play）。",
+    "step2": "上传截图。",
+    "step3": "AI 将自动提取服务名称、价格和续费日期。",
+    "step4": "确认信息并添加到您的仪表盘。"
+  }
+}
