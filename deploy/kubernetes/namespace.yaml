@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bear-subscription
+  labels:
+    app.kubernetes.io/name: bear-subscription
+    app.kubernetes.io/managed-by: kubectl

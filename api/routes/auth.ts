@@ -112,7 +112,7 @@ router.get('/me', (req, res) => {
         name: user.name,
       },
     });
-  } catch (error) {
+  } catch {
     res.status(401).json({ message: 'Invalid token' });
   }
 });
