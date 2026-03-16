@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bear-subscription-config
+  namespace: bear-subscription
+  labels:
+    app.kubernetes.io/name: bear-subscription
+    app.kubernetes.io/component: config
+data:
+  NODE_ENV: "production"
+  SERVE_STATIC: "true"
+  PORT: "3000"
