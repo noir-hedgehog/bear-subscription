@@ -1,18 +1,33 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, CreditCard, Sparkles, BarChart3, User, Menu, Bell, ScanLine, Languages } from 'lucide-react';
-import { useState } from 'react';
+import { LayoutDashboard, CreditCard, Sparkles, BarChart3, User, Menu, Bell, ScanLine, Languages, LayoutTemplate } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import { useSubscriptionStore } from '@/store/subscriptionStore';
+import { getUpcomingEvents } from '@/lib/cycle';
 
 export default function MainLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const location = useLocation();
   const { t, i18n } = useTranslation();
+  const { subscriptions, fetchSubscriptions } = useSubscriptionStore();
+  const [showNotifications, setShowNotifications] = useState(false);
+
+  useEffect(() => {
+    fetchSubscriptions();
+    // 定期刷新（每 5 分钟），保证扣款提醒数据新鲜
+    const timer = setInterval(() => fetchSubscriptions(), 5 * 60 * 1000);
+    return () => clearInterval(timer);
+  }, [fetchSubscriptions]);
+
+  const upcoming = getUpcomingEvents(subscriptions, 30);
+  const dueSoonCount = upcoming.filter((e) => e.days <= 3).length;
 
   const navigation = [
     { name: t('common.dashboard'), href: '/', icon: LayoutDashboard },
     { name: t('common.subscriptions'), href: '/subscriptions', icon: CreditCard },
+    { name: t('common.templates'), href: '/templates', icon: LayoutTemplate },
     { name: t('common.aiImport'), href: '/ai-import', icon: ScanLine },
     { name: t('common.dealsAI'), href: '/recommendations', icon: Sparkles },
     { name: t('common.analytics'), href: '/analytics', icon: BarChart3 },
@@ -112,10 +127,65 @@ export default function MainLayout() {
              <Languages size={20} />
              <span className="sr-only">Switch Language</span>
            </button>
-           <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-full relative">
-             <Bell size={20} />
-             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
-           </button>
+           <div className="relative">
+             <button
+               onClick={() => setShowNotifications((v) => !v)}
+               className="p-2 text-gray-500 hover:bg-gray-100 rounded-full relative"
+               title={t('common.notifications')}
+             >
+               <Bell size={20} />
+               {upcoming.length > 0 && (
+                 <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+               )}
+             </button>
+             {showNotifications && (
+               <>
+                 <div className="fixed inset-0 z-30" onClick={() => setShowNotifications(false)} />
+                 <div className="absolute right-0 z-40 mt-2 w-80 bg-white rounded-lg shadow-xl border border-gray-100 overflow-hidden">
+                   <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                     <span className="text-sm font-semibold text-gray-900">{t('common.notifications')}</span>
+                     {dueSoonCount > 0 && (
+                       <span className="text-xs text-orange-600">{t('common.dueSoon', { count: dueSoonCount })}</span>
+                     )}
+                   </div>
+                   <div className="max-h-96 overflow-y-auto">
+                     {upcoming.length === 0 ? (
+                       <div className="px-4 py-8 text-center text-sm text-gray-500">{t('common.noNotifications')}</div>
+                     ) : (
+                       <ul className="divide-y divide-gray-100">
+                         {upcoming.slice(0, 8).map((ev) => (
+                           <li key={ev.sub.id} className="px-4 py-3">
+                             <div className="flex items-center justify-between gap-2">
+                               <span className="text-sm font-medium text-gray-900 truncate">{ev.sub.service_name}</span>
+                               <span
+                                 className={cn(
+                                   'px-1.5 py-0.5 rounded text-xs font-semibold flex-shrink-0',
+                                   ev.type === 'charge'
+                                     ? 'bg-red-100 text-red-700'
+                                     : 'bg-amber-100 text-amber-700',
+                                 )}
+                               >
+                                 {ev.type === 'charge' ? t('common.charge') : t('common.expiry')}
+                               </span>
+                             </div>
+                             <div className="mt-0.5 text-xs text-gray-500">
+                               {ev.days === 0
+                                 ? t('common.today')
+                                 : t('common.inDays', { count: ev.days })}
+                               {' · '}
+                               {new Date(ev.date).toLocaleDateString()}
+                               {' · ¥'}
+                               {ev.sub.price}
+                             </div>
+                           </li>
+                         ))}
+                       </ul>
+                     )}
+                   </div>
+                 </div>
+               </>
+             )}
+           </div>
         </header>
 
         <main className="flex-1 p-4 lg:p-8 overflow-y-auto">

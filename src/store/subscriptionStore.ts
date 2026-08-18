@@ -1,13 +1,18 @@
 import { create } from 'zustand';
 import { Subscription } from '@/types';
-import { supabase } from '@/lib/supabase';
+import { api } from '@/lib/api';
+
+export type SubscriptionInput = Omit<
+  Subscription,
+  'id' | 'user_id' | 'created_at' | 'updated_at'
+>;
 
 interface SubscriptionState {
   subscriptions: Subscription[];
   isLoading: boolean;
   fetchSubscriptions: () => Promise<void>;
-  addSubscription: (sub: Omit<Subscription, 'id' | 'user_id' | 'created_at' | 'updated_at'>) => Promise<void>;
-  updateSubscription: (id: string, updates: Partial<Subscription>) => Promise<void>;
+  addSubscription: (sub: SubscriptionInput) => Promise<void>;
+  updateSubscription: (id: string, updates: Partial<SubscriptionInput>) => Promise<void>;
   deleteSubscription: (id: string) => Promise<void>;
 }
 
@@ -18,12 +23,7 @@ export const useSubscriptionStore = create<SubscriptionState>((set, get) => ({
   fetchSubscriptions: async () => {
     set({ isLoading: true });
     try {
-      const { data, error } = await supabase
-        .from('subscriptions')
-        .select('*')
-        .order('end_date', { ascending: true });
-
-      if (error) throw error;
+      const data = await api.get<Subscription[]>('/subscriptions');
       set({ subscriptions: data || [], isLoading: false });
     } catch (error) {
       console.error('Error fetching subscriptions:', error);
@@ -33,20 +33,7 @@ export const useSubscriptionStore = create<SubscriptionState>((set, get) => ({
 
   addSubscription: async (sub) => {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error('User not authenticated');
-
-      // Remove any fields that don't exist in the database table
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { benefits, ...dbPayload } = sub as unknown as Record<string, unknown>;
-
-      const { data, error } = await supabase
-        .from('subscriptions')
-        .insert([{ ...dbPayload, user_id: user.id }])
-        .select()
-        .single();
-
-      if (error) throw error;
+      const data = await api.post<Subscription>('/subscriptions', sub);
       set({ subscriptions: [...get().subscriptions, data] });
     } catch (error) {
       console.error('Error adding subscription:', error);
@@ -56,15 +43,10 @@ export const useSubscriptionStore = create<SubscriptionState>((set, get) => ({
 
   updateSubscription: async (id, updates) => {
     try {
-      const { error } = await supabase
-        .from('subscriptions')
-        .update(updates)
-        .eq('id', id);
-
-      if (error) throw error;
+      const data = await api.put<Subscription>(`/subscriptions/${id}`, updates);
       set({
         subscriptions: get().subscriptions.map((sub) =>
-          sub.id === id ? { ...sub, ...updates } : sub
+          sub.id === id ? data : sub
         ),
       });
     } catch (error) {
@@ -75,12 +57,7 @@ export const useSubscriptionStore = create<SubscriptionState>((set, get) => ({
 
   deleteSubscription: async (id) => {
     try {
-      const { error } = await supabase
-        .from('subscriptions')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
+      await api.delete(`/subscriptions/${id}`);
       set({
         subscriptions: get().subscriptions.filter((sub) => sub.id !== id),
       });
@@ -90,4 +67,3 @@ export const useSubscriptionStore = create<SubscriptionState>((set, get) => ({
     }
   },
 }));
-

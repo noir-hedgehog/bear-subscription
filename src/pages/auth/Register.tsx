@@ -1,41 +1,29 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
-import { AlertCircle, Loader2, CheckCircle2 } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { AlertCircle, Loader2 } from 'lucide-react';
+import { useAuthStore } from '@/store/authStore';
 
 export default function Register() {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const register = useAuthStore((state) => state.register);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
-    setSuccessMessage('');
 
     try {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            name: name,
-          },
-        },
-      });
-
-      if (error) {
-        throw error;
-      }
-
-      setSuccessMessage('注册成功！请检查您的邮箱并点击确认链接以完成注册。');
+      // 本地注册即时生效，注册成功后直接登录进入首页
+      await register(name, email, password);
+      navigate('/');
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message);
@@ -46,29 +34,6 @@ export default function Register() {
       setIsLoading(false);
     }
   };
-
-  if (successMessage) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-center">
-          <div className="mx-auto h-12 w-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
-            <CheckCircle2 size={24} />
-          </div>
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-            请验证邮箱
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            {successMessage}
-          </p>
-          <div className="mt-6">
-            <Link to="/login" className="font-medium text-orange-600 hover:text-orange-500">
-              返回登录
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">

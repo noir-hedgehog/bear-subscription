@@ -39,6 +39,7 @@ export const PRESET_SERVICES = [
 ];
 
 export const CATEGORIES = [
+  'AI',
   'Entertainment',
   'Music',
   'Shopping',

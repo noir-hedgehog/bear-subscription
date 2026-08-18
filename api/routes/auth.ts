@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { findUserByEmail, createUser, User } from '../utils/db.js';
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
 
 // Register
 router.post('/register', async (req, res) => {
@@ -112,7 +112,7 @@ router.get('/me', (req, res) => {
         name: user.name,
       },
     });
-  } catch (error) {
+  } catch {
     res.status(401).json({ message: 'Invalid token' });
   }
 });

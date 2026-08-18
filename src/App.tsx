@@ -3,6 +3,7 @@ import MainLayout from "@/layouts/MainLayout";
 import Dashboard from "@/pages/Dashboard";
 import Subscriptions from "@/pages/Subscriptions";
 import NewSubscription from "@/pages/subscriptions/NewSubscription";
+import Templates from "@/pages/Templates";
 import Recommendations from "@/pages/Recommendations";
 import Analytics from "@/pages/Analytics";
 import Profile from "@/pages/Profile";
@@ -40,6 +41,7 @@ export default function App() {
             <Route index element={<Dashboard />} />
             <Route path="subscriptions" element={<Subscriptions />} />
             <Route path="subscriptions/new" element={<NewSubscription />} />
+            <Route path="templates" element={<Templates />} />
             <Route path="recommendations" element={<Recommendations />} />
             <Route path="analytics" element={<Analytics />} />
             <Route path="profile" element={<Profile />} />
